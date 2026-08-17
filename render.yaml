@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: moe-atelier-backend
+    runtime: docker
+    repo: https://github.com/ddsadasfdxc/moe-atelier-backend
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/backend/status
+    envVars:
+      - key: BACKEND_PASSWORD
+        sync: false
+      - key: NODE_ENV
+        value: production
